@@ -1,0 +1,125 @@
+Q1. 
+
+1. Open Eclipse IDE.
+2. Click File → New → Java Project.
+3. Enter project name: SingletonProgram.
+4. Click Finish.
+5. Right-click the src folder.
+6. Select New → Class.
+7. Enter class name: Main.
+8. Click Finish.
+9. Copy the complete program and paste it into Main.java.
+10. Press Ctrl + S to save.
+11. Right-click the program and select Run As → Java Application.
+12. Check the output in the Eclipse Console.
+
+
+class Singleton {
+
+    private static Singleton obj;
+
+    private Singleton() {
+        System.out.println("Singleton Object Created");
+    }
+
+    public static synchronized Singleton getInstance() {
+
+        if (obj == null) {
+            obj = new Singleton();
+        }
+
+        return obj;
+    }
+}
+
+class MyThread extends Thread {
+
+    public void run() {
+        Singleton s = Singleton.getInstance();
+        System.out.println("Thread Running: " + s.hashCode());
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        MyThread t1 = new MyThread();
+        MyThread t2 = new MyThread();
+        MyThread t3 = new MyThread();
+
+        t1.start();
+        t2.start();
+        t3.start();
+    }
+}
+
+
+
+
+
+
+Q2.
+
+
+
+Ultrasonic sensor connections:
+HC-SR04	Arduino UNO
+VCC	5V
+GND	GND
+TRIG	Pin 9
+ECHO	Pin 10
+LED connections:
+LED	Arduino UNO
+Positive (+) long leg	Pin 7 through 220Ω resistor
+Negative (-) short leg	GND
+
+
+
+int trig = 9;
+int echo = 10;
+int led = 7;
+
+long duration;
+int distance;
+
+void setup() {
+
+  pinMode(trig, OUTPUT);
+  pinMode(echo, INPUT);
+  pinMode(led, OUTPUT);
+
+  Serial.begin(9600);
+}
+
+void loop() {
+
+  digitalWrite(trig, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(trig, HIGH);
+  delayMicroseconds(10);
+
+  digitalWrite(trig, LOW);
+
+  duration = pulseIn(echo, HIGH);
+
+  distance = duration * 0.034 / 2;
+
+  Serial.print("Distance: ");
+  Serial.print(distance);
+  Serial.println(" cm");
+
+  if (distance <= 10 && distance > 0) {
+
+    digitalWrite(led, HIGH);
+    delay(500);
+
+    digitalWrite(led, LOW);
+    delay(500);
+
+  } else {
+
+    digitalWrite(led, LOW);
+  }
+}

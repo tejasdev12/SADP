@@ -1,0 +1,124 @@
+Q1.
+
+Steps to Execute in Eclipse IDE
+1. Open Eclipse IDE.
+2. Create a new Java Project.
+3. Create a Java class named Main.
+4. Copy and paste the complete program.
+5. Click Run As → Java Application.
+6. Check the output in the Console.
+
+
+import java.io.*;
+
+class LowerCaseInputStream extends FilterInputStream {
+
+    LowerCaseInputStream(InputStream in) {
+        super(in);
+    }
+
+    public int read() throws IOException {
+        int c = super.read();
+
+        if (c == -1)
+            return -1;
+
+        return Character.toLowerCase((char) c);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+
+        String str = "HELLO WORLD";
+
+        InputStream in = new ByteArrayInputStream(str.getBytes());
+
+        LowerCaseInputStream obj = new LowerCaseInputStream(in);
+
+        int c;
+
+        System.out.println("Original String: " + str);
+        System.out.print("Lowercase String: ");
+
+        while ((c = obj.read()) != -1) {
+            System.out.print((char) c);
+        }
+
+        obj.close();
+    }
+}
+
+
+
+
+Q2
+
+
+Steps to Execute on Raspberry Pi
+1. Start Raspberry Pi.
+2. Open Menu → Programming → Thonny Python IDE.
+3. Create a new Python file.
+4. Type the program.
+5. Save the file with the .py extension.
+6. Press F5 to run the program.
+7. Enter the required input.
+8. Observe the output in the Shell window.
+
+
+
+
+A) Read your name and print Hello message with name
+
+name = input("Enter your name: ")
+
+print("Hello", name)
+
+
+
+B) Read two numbers and print their sum, difference, product and division
+
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+
+print("Sum:", a + b)
+print("Difference:", a - b)
+print("Product:", a * b)
+
+if b != 0:
+    print("Division:", a / b)
+else:
+    print("Cannot divide by zero")
+
+C) Word and character count of a given string
+
+s = input("Enter a string: ")
+
+words = len(s.split())
+characters = len(s)
+
+print("Word Count:", words)
+print("Character Count:", characters)
+
+
+D) Area of a given shape (Rectangle, Triangle and Circle)
+
+shape = input("Enter shape: ").lower()
+
+if shape == "rectangle":
+    l = float(input("Enter length: "))
+    b = float(input("Enter breadth: "))
+    print("Area:", l * b)
+
+elif shape == "triangle":
+    b = float(input("Enter base: "))
+    h = float(input("Enter height: "))
+    print("Area:", 0.5 * b * h)
+
+elif shape == "circle":
+    r = float(input("Enter radius: "))
+    print("Area:", 3.14 * r * r)
+
+else:
+    print("Invalid Shape")
+

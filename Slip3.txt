@@ -1,0 +1,129 @@
+Q1
+
+Steps to run in Eclipse IDE
+1. Open Eclipse IDE.
+2. Click File → New → Java Project.
+3. Enter project name: WeatherStation.
+4. Click Finish.
+5. Right-click on the src folder.
+6. Select New → Class.
+7. Enter class name: Main.
+8. Click Finish.
+9. Copy the complete program given above.
+10. Paste it into Main.java.
+11. Press Ctrl + S to save.
+12. Right-click the code → Run As → Java Application.
+13. Check the output in the Console.
+
+
+import java.util.*;
+
+class WeatherStation extends Observable {
+
+    float temperature, humidity, pressure;
+
+    void setMeasurement(float t, float h, float p) {
+
+        temperature = t;
+        humidity = h;
+        pressure = p;
+
+        measurementsChanged();
+    }
+
+    void measurementsChanged() {
+        setChanged();
+        notifyObservers();
+    }
+
+    float getTemperature() {
+        return temperature;
+    }
+
+    float getHumidity() {
+        return humidity;
+    }
+
+    float getPressure() {
+        return pressure;
+    }
+}
+
+class Display implements Observer {
+
+    public void update(Observable o, Object arg) {
+
+        WeatherStation w = (WeatherStation) o;
+
+        System.out.println("Temperature: " + w.getTemperature());
+        System.out.println("Humidity: " + w.getHumidity());
+        System.out.println("Pressure: " + w.getPressure());
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        WeatherStation w = new WeatherStation();
+
+        Display d = new Display();
+
+        w.addObserver(d);
+
+        w.setMeasurement(30, 65, 1012);
+    }
+}
+
+
+
+
+Q2.
+
+Connect the components as follows:
+SW-420 Sensor	Arduino UNO
+VCC	5V
+GND	GND
+DO	Pin 2
+LED connections:
+LED	Arduino UNO
+Positive (+)	Pin 7 through 220Ω resistor
+Negative (-)	GND
+
+
+
+int sensor = 2;
+int led = 7;
+
+void setup() {
+
+  pinMode(sensor, INPUT);
+  pinMode(led, OUTPUT);
+
+  Serial.begin(9600);
+}
+
+void loop() {
+
+  int value = digitalRead(sensor);
+
+  if (value == LOW) {
+
+    Serial.println("Vibration Detected");
+
+    digitalWrite(led, HIGH);
+    delay(500);
+
+    digitalWrite(led, LOW);
+    delay(500);
+
+  }
+  else {
+
+    Serial.println("No Vibration");
+
+    digitalWrite(led, LOW);
+  }
+}
+
+

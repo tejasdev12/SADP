@@ -1,0 +1,210 @@
+Q1.
+
+
+Steps to Execute in Eclipse IDE
+1. Open Eclipse IDE.
+2. Create a new Java Project.
+3. Create a Java class named Main.
+4. Copy and paste the above program.
+5. Click Run As → Java Application.
+6. Check the output in the Console.
+
+
+
+
+
+interface State {
+    void insertCoin();
+    void turnCrank();
+}
+
+class NoCoinState implements State {
+    GumballMachine machine;
+
+    NoCoinState(GumballMachine machine) {
+        this.machine = machine;
+    }
+
+    public void insertCoin() {
+        System.out.println("Coin inserted");
+        machine.state = new HasCoinState(machine);
+    }
+
+    public void turnCrank() {
+        System.out.println("Please insert coin first");
+    }
+}
+
+class HasCoinState implements State {
+    GumballMachine machine;
+
+    HasCoinState(GumballMachine machine) {
+        this.machine = machine;
+    }
+
+    public void insertCoin() {
+        System.out.println("Coin already inserted");
+    }
+
+    public void turnCrank() {
+        System.out.println("Gumball dispensed");
+        machine.state = new NoCoinState(machine);
+    }
+}
+
+class GumballMachine {
+    State state;
+
+    GumballMachine() {
+        state = new NoCoinState(this);
+    }
+
+    void insertCoin() {
+        state.insertCoin();
+    }
+
+    void turnCrank() {
+        state.turnCrank();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        GumballMachine machine = new GumballMachine();
+
+        machine.turnCrank();
+        machine.insertCoin();
+        machine.insertCoin();
+        machine.turnCrank();
+        machine.turnCrank();
+    }
+}
+
+
+
+Q2.
+
+Aim
+To start Raspberry Pi and execute various Linux commands using the terminal window.
+2. Requirements
+- Raspberry Pi
+- Raspberry Pi OS
+- MicroSD card
+- Keyboard and mouse
+- Monitor
+- Power supply
+3. Procedure
+1. Insert the MicroSD card containing Raspberry Pi OS.
+2. Connect the monitor, keyboard and mouse.
+3. Connect the power supply and start Raspberry Pi.
+4. Open the Terminal using Ctrl + Alt + T.
+5. Execute the following Linux commands.
+4. Linux Commands with Examples
+No.	Command	Example	Description
+1	ls	ls	Displays files and directories.
+2	cd	cd Documents	Changes the current directory.
+3	touch	touch file.txt	Creates an empty file if it does not exist.
+4	mv	mv file.txt new.txt	Moves or renames a file.
+5	rm	rm new.txt	Removes a file.
+6	man	man ls	Displays the command manual.
+7	mkdir	mkdir demo	Creates a directory.
+8	rmdir	rmdir demo	Removes an empty directory.
+9	tar	tar -cvf backup.tar file.txt	Creates an archive file.
+10	gzip	gzip file.txt	Compresses a file.
+11	cat	cat file.txt	Displays file contents.
+12	more	more file.txt	Displays file contents page by page.
+13	less	less file.txt	Displays file contents with scrolling.
+14	ps	ps	Displays running processes.
+15	sudo	sudo whoami	Executes a command with elevated privileges.
+16	cron	crontab -e	Configures scheduled tasks.
+17	chown	sudo chown $USER file.txt	Changes file ownership.
+18	chgrp	chgrp $(id -gn) file.txt	Changes file group ownership.
+19	ping	ping -c 4 google.com	Checks network connectivity.
+20	pwd	pwd	Displays the current directory path.
+21	clear	clear	Clears the terminal screen.
+22	date	date	Displays the current date and time.
+23	whoami	whoami	Displays the current username.
+5. Practical Execution
+Execute the following commands one by one in the terminal.
+Step 1: Create a directory
+mkdir practical
+cd practical
+pwd
+
+
+Step 2: Create and display a file
+touch file.txt
+echo "Hello Raspberry Pi" > file.txt
+ls
+cat file.txt
+
+
+Output:
+file.txt
+Hello Raspberry Pi
+
+
+Step 3: Display file contents
+more file.txt
+less file.txt
+
+
+Press q to exit the viewer.
+Step 4: Rename a file
+mv file.txt new.txt
+ls
+
+
+Output:
+new.txt
+
+
+Step 5: Archive and compress a file
+tar -cvf backup.tar new.txt
+gzip backup.tar
+ls
+
+
+Output:
+backup.tar.gz  new.txt
+
+
+Step 6: Execute system commands
+ps
+whoami
+date
+sudo whoami
+
+
+Step 7: Change file ownership and group
+sudo chown $USER new.txt
+chgrp $(id -gn) new.txt
+
+
+Step 8: Check network connectivity
+ping -c 4 google.com
+
+
+Step 9: Open command manual
+man ls
+
+
+Press q to exit.
+Step 10: Open scheduled task configuration
+crontab -e
+
+
+This opens the configuration for scheduling tasks. You can exit without making changes.
+Step 11: Remove files and directory
+rm new.txt
+rm backup.tar.gz
+cd ..
+rmdir practical
+
+
+Step 12: Clear the terminal
+clear
+
+
+

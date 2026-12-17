@@ -1,0 +1,147 @@
+Q1.
+Steps to run in Eclipse IDE
+1. Open Eclipse IDE.
+2. Click File → New → Java Project.
+3. Enter project name: PizzaStore.
+4. Click Finish.
+5. Right-click the src folder.
+6. Select New → Class.
+7. Enter class name: Main.
+8. Click Finish.
+9. Copy the complete Java program.
+10. Paste it into Main.java.
+11. Press Ctrl + S.
+12. Right-click the code → Run As → Java Application.
+13. Check the output in the Console.
+
+
+
+
+abstract class Pizza {
+
+    void prepare() {
+        System.out.println("Preparing Pizza");
+    }
+
+    void bake() {
+        System.out.println("Baking Pizza");
+    }
+
+    void cut() {
+        System.out.println("Cutting Pizza");
+    }
+
+    void box() {
+        System.out.println("Packing Pizza");
+    }
+}
+
+class NYStyleCheesePizza extends Pizza {
+
+    NYStyleCheesePizza() {
+        System.out.println("New York Cheese Pizza");
+    }
+}
+
+class ChicagoStyleCheesePizza extends Pizza {
+
+    ChicagoStyleCheesePizza() {
+        System.out.println("Chicago Cheese Pizza");
+    }
+}
+
+class PizzaStore {
+
+    Pizza createPizza(String type) {
+
+        if (type.equals("NY")) {
+            return new NYStyleCheesePizza();
+        }
+        else if (type.equals("Chicago")) {
+            return new ChicagoStyleCheesePizza();
+        }
+
+        return null;
+    }
+
+    Pizza orderPizza(String type) {
+
+        Pizza pizza = createPizza(type);
+
+        if (pizza != null) {
+            pizza.prepare();
+            pizza.bake();
+            pizza.cut();
+            pizza.box();
+        }
+
+        return pizza;
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        PizzaStore store = new PizzaStore();
+
+        store.orderPizza("NY");
+
+        System.out.println();
+
+        store.orderPizza("Chicago");
+    }
+}
+
+
+
+Q2.
+
+
+Connect the components:
+
+IR Sensor to Arduino
+IR Sensor	Arduino UNO
+VCC	5V
+GND	GND
+OUT	Pin 2
+LED to Arduino
+LED	Arduino UNO
+Positive (+)	Pin 7 through 220Ω resistor
+Negative (-)	GND
+
+
+
+
+int sensor = 2;
+int led = 7;
+
+void setup() {
+
+  pinMode(sensor, INPUT);
+  pinMode(led, OUTPUT);
+
+  Serial.begin(9600);
+}
+
+void loop() {
+
+  int value = digitalRead(sensor);
+
+  if (value == LOW) {
+
+    Serial.println("Finger Detected");
+
+    digitalWrite(led, HIGH);
+  }
+  else {
+
+    Serial.println("No Finger");
+
+    digitalWrite(led, LOW);
+  }
+
+  delay(500);
+}
+
+

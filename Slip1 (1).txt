@@ -1,0 +1,118 @@
+Q1.
+
+
+Step 1: Open Eclipse IDE.
+
+Step 2: Click File → New → Java Project.
+
+
+Step 3: Enter project name: DecoratorProgram.
+
+Step 4: Click Finish.
+
+
+Step 5: Right-click src → New → Class.
+
+Step 6: Enter class name: Main.
+
+Step 7: Click Finish.
+
+
+
+
+Step 8: Copy the above program into the editor.
+
+Step 9: Click Run → Run As → Java Application.
+
+
+
+
+
+import java.io.*;
+
+class LowerCase extends FilterInputStream {
+
+    LowerCase(InputStream in) {
+        super(in);
+    }
+
+    public int read() throws IOException {
+        int ch = super.read();
+
+        if (ch == -1)
+            return -1;
+
+        return Character.toLowerCase(ch);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+
+        String str = "HELLO JAVA";
+
+        InputStream in = new LowerCase(
+            new ByteArrayInputStream(str.getBytes())
+        );
+
+        int ch;
+
+        while ((ch = in.read()) != -1) {
+            System.out.print((char) ch);
+        }
+
+        in.close();
+    }
+}
+
+
+
+Q2.
+
+Connect Arduino UNO and ESP8266 as follows:
+Arduino UNO	ESP8266 ESP-01
+Pin 3 (TX)	RX (through 5V-to-3.3V level shifter)
+Pin 2 (RX)	TX
+GND	         GND
+External regulated 3.3V	VCC
+External regulated 3.3V	CH_PD / EN
+
+
+
+
+
+#include <SoftwareSerial.h>
+
+SoftwareSerial esp(2, 3);
+
+void setup() {
+  Serial.begin(9600);
+  esp.begin(9600);
+
+  Serial.println("WiFi Scanner");
+
+  delay(2000);
+
+  esp.println("AT+CWLAP");
+}
+
+void loop() {
+  if (esp.available()) {
+    Serial.write(esp.read());
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

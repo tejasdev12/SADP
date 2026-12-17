@@ -1,0 +1,148 @@
+Q1.
+
+
+Steps to Execute in Eclipse IDE
+1. Open Eclipse IDE.
+2. Create a new Java Project.
+3. Create a Java class named Main.
+4. Copy and paste the complete program.
+5. Click Run As → Java Application.
+6. Check the output in the Console.
+
+
+
+interface Command {
+    void execute();
+}
+
+class Light {
+    void on() {
+        System.out.println("Light is ON");
+    }
+
+    void off() {
+        System.out.println("Light is OFF");
+    }
+}
+
+class GarageDoor {
+    void up() {
+        System.out.println("Garage Door is Open");
+    }
+}
+
+class Stereo {
+    void on() {
+        System.out.println("Stereo is ON");
+    }
+
+    void setCD() {
+        System.out.println("CD is Playing");
+    }
+}
+
+class LightOnCommand implements Command {
+    Light light = new Light();
+
+    public void execute() {
+        light.on();
+    }
+}
+
+class LightOffCommand implements Command {
+    Light light = new Light();
+
+    public void execute() {
+        light.off();
+    }
+}
+
+class GarageDoorUpCommand implements Command {
+    GarageDoor door = new GarageDoor();
+
+    public void execute() {
+        door.up();
+    }
+}
+
+class StereoOnWithCDCommand implements Command {
+    Stereo stereo = new Stereo();
+
+    public void execute() {
+        stereo.on();
+        stereo.setCD();
+    }
+}
+
+class RemoteControl {
+    Command command;
+
+    void setCommand(Command command) {
+        this.command = command;
+    }
+
+    void pressButton() {
+        command.execute();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        RemoteControl remote = new RemoteControl();
+
+        remote.setCommand(new LightOnCommand());
+        remote.pressButton();
+
+        remote.setCommand(new LightOffCommand());
+        remote.pressButton();
+
+        remote.setCommand(new GarageDoorUpCommand());
+        remote.pressButton();
+
+        remote.setCommand(new StereoOnWithCDCommand());
+        remote.pressButton();
+    }
+}
+
+
+
+
+Q2
+
+
+Connection Setup
+Component	Arduino UNO
+Vibration Sensor VCC	5V
+Vibration Sensor GND	GND
+Vibration Sensor DO	Digital Pin 2
+LED Positive (+)	Digital Pin 7 through 220Ω resistor
+LED Negative (-)	GND
+
+
+
+int sensor = 2;
+int led = 7;
+
+void setup() {
+  pinMode(sensor, INPUT);
+  pinMode(led, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int value = digitalRead(sensor);
+
+  if (value == LOW) {
+    digitalWrite(led, HIGH);
+    Serial.println("Vibration Detected");
+  }
+  else {
+    digitalWrite(led, LOW);
+    Serial.println("No Vibration");
+  }
+
+  delay(100);
+}
+
+

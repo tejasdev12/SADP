@@ -1,0 +1,117 @@
+Q1.
+
+Steps to Execute in Eclipse IDE
+1. Open Eclipse IDE.
+2. Create a new Java Project.
+3. Create a Java class named Main.
+4. Copy and paste the complete program.
+5. Click Run As → Java Application.
+
+
+
+class DVDPlayer {
+    void on() {
+        System.out.println("DVD Player ON");
+    }
+
+    void play() {
+        System.out.println("Movie Started");
+    }
+
+    void off() {
+        System.out.println("DVD Player OFF");
+    }
+}
+
+class Projector {
+    void on() {
+        System.out.println("Projector ON");
+    }
+
+    void off() {
+        System.out.println("Projector OFF");
+    }
+}
+
+class SoundSystem {
+    void on() {
+        System.out.println("Sound System ON");
+    }
+
+    void off() {
+        System.out.println("Sound System OFF");
+    }
+}
+
+class HomeTheaterFacade {
+    DVDPlayer dvd = new DVDPlayer();
+    Projector projector = new Projector();
+    SoundSystem sound = new SoundSystem();
+
+    void watchMovie() {
+        dvd.on();
+        projector.on();
+        sound.on();
+        dvd.play();
+    }
+
+    void endMovie() {
+        dvd.off();
+        projector.off();
+        sound.off();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        HomeTheaterFacade home = new HomeTheaterFacade();
+
+        home.watchMovie();
+
+        System.out.println();
+
+        home.endMovie();
+    }
+}
+
+
+
+Q2.
+
+Connection Setup
+Component	Arduino UNO
+Touch Sensor VCC	5V
+Touch Sensor GND	GND
+Touch Sensor OUT	Digital Pin 2
+LED Positive (+)	Digital Pin 7 through 220Ω resistor
+LED Negative (-)	GND
+
+
+
+int sensor = 2;
+int led = 7;
+
+void setup() {
+  pinMode(sensor, INPUT);
+  pinMode(led, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int value = digitalRead(sensor);
+
+  if (value == HIGH) {
+    digitalWrite(led, HIGH);
+    Serial.println("Finger Detected");
+  }
+  else {
+    digitalWrite(led, LOW);
+    Serial.println("No Finger Detected");
+  }
+
+  delay(100);
+}
+
+
+

@@ -1,0 +1,197 @@
+Q1.
+
+Steps to Execute in Eclipse IDE
+1. Open Eclipse IDE.
+2. Create a new Java Project.
+3. Create a Java class named Main.
+4. Copy and paste the above program.
+5. Click Run As → Java Application.
+6. Check the output in the Console.
+
+
+
+interface FlyBehavior {
+    void fly();
+}
+
+interface QuackBehavior {
+    void quack();
+}
+
+class FlyWithWings implements FlyBehavior {
+    public void fly() {
+        System.out.println("Duck is flying");
+    }
+}
+
+class FlyNoWay implements FlyBehavior {
+    public void fly() {
+        System.out.println("Duck cannot fly");
+    }
+}
+
+class Quack implements QuackBehavior {
+    public void quack() {
+        System.out.println("Duck is quacking");
+    }
+}
+
+class MuteQuack implements QuackBehavior {
+    public void quack() {
+        System.out.println("Duck cannot quack");
+    }
+}
+
+class Duck {
+    FlyBehavior flyBehavior;
+    QuackBehavior quackBehavior;
+
+    void performFly() {
+        flyBehavior.fly();
+    }
+
+    void performQuack() {
+        quackBehavior.quack();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Duck d = new Duck();
+
+        d.flyBehavior = new FlyWithWings();
+        d.quackBehavior = new Quack();
+
+        d.performFly();
+        d.performQuack();
+
+        // Change behavior
+        d.flyBehavior = new FlyNoWay();
+        d.quackBehavior = new MuteQuack();
+
+        d.performFly();
+        d.performQuack();
+    }
+}
+
+
+
+Q2
+'
+Steps to Execute on Raspberry Pi
+1. Start Raspberry Pi.
+2. Open Thonny Python IDE.
+3. Copy and paste the program.
+4. Save the program with the .py extension.
+5. Press F5 to execute the program.
+6. Enter the required input.
+7. Observe the output in the Shell window
+
+
+
+A) Print a name 'n' times using for and while loops
+Program
+
+name = input("Enter your name: ")
+n = int(input("Enter number of times: "))
+
+print("Using For Loop:")
+
+for i in range(n):
+    print(name)
+
+print("Using While Loop:")
+
+i = 0
+while i < n:
+    print(name)
+    i = i + 1
+
+
+
+Output
+Enter your name: Pradip
+Enter number of times: 3
+
+Using For Loop:
+Pradip
+Pradip
+Pradip
+
+Using While Loop:
+Pradip
+Pradip
+
+
+B) Handle Divide by Zero Exception
+Program
+
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+
+try:
+    print("Division:", a / b)
+
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+
+
+
+Output 1: Normal Division
+Enter first number: 20
+Enter second number: 5
+Division: 4.0
+
+
+
+
+C) Print current time 10 times with an interval of 10 seconds
+Program
+
+import time
+
+for i in range(10):
+    print(time.strftime("%H:%M:%S"))
+    time.sleep(10)
+
+
+
+Sample Output
+10:30:00
+10:30:10
+10:30:20
+10:30:30
+10:30:40
+10:30:50
+10:31:00
+10:31:10
+10:31:20
+10:31:30
+
+
+D) Read a file line by line and print the word count of each line
+Step 1: Create a file named demo.txt
+Enter the following text and save the file.
+
+
+Hello World
+Welcome to Python
+Raspberry Pi is a small computer
+
+
+Step 2: Python Program
+
+
+
+f = open("demo.txt", "r")
+
+for line in f:
+    words = line.split()
+    print("Word Count:", len(words))
+
+f.close()
+
+
+
+

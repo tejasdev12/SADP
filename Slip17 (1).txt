@@ -1,0 +1,129 @@
+Q1.
+
+Steps to Execute in Eclipse IDE
+1. Open Eclipse IDE.
+2. Create a new Java Project.
+3. Create a Java class named Main.
+4. Copy and paste the complete program.
+5. Click Run As → Java Application.
+6. Check the output in the Console.
+
+
+
+interface Shape {
+    void draw();
+}
+
+class Circle implements Shape {
+    public void draw() {
+        System.out.println("Drawing Circle");
+    }
+}
+
+class Rectangle implements Shape {
+    public void draw() {
+        System.out.println("Drawing Rectangle");
+    }
+}
+
+class RoundedRectangle implements Shape {
+    public void draw() {
+        System.out.println("Drawing Rounded Rectangle");
+    }
+}
+
+abstract class AbstractFactory {
+    abstract Shape getShape(String type);
+}
+
+class ShapeFactory extends AbstractFactory {
+    Shape getShape(String type) {
+        if (type.equalsIgnoreCase("Circle"))
+            return new Circle();
+
+        if (type.equalsIgnoreCase("Rectangle"))
+            return new Rectangle();
+
+        return null;
+    }
+}
+
+class RoundedShapeFactory extends AbstractFactory {
+    Shape getShape(String type) {
+        if (type.equalsIgnoreCase("Rectangle"))
+            return new RoundedRectangle();
+
+        return null;
+    }
+}
+
+class FactoryProducer {
+    static AbstractFactory getFactory(boolean rounded) {
+        if (rounded)
+            return new RoundedShapeFactory();
+        else
+            return new ShapeFactory();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        AbstractFactory f1 = FactoryProducer.getFactory(false);
+
+        f1.getShape("Circle").draw();
+        f1.getShape("Rectangle").draw();
+
+        AbstractFactory f2 = FactoryProducer.getFactory(true);
+
+        f2.getShape("Rectangle").draw();
+    }
+}
+
+
+
+
+Q2.
+
+
+
+Connection Setup
+Component	Arduino UNO
+LM35 VCC	5V
+LM35 OUT	Analog Pin A0
+LM35 GND	GND
+LED Positive (+)	Digital Pin 7 through 220Ω resistor
+LED Negative (-)	GND
+
+
+
+int sensor = A0;
+int led = 7;
+
+void setup() {
+  pinMode(led, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int value = analogRead(sensor);
+
+  float temp = value * 5.0 / 1023 * 100;
+
+  Serial.print("Temperature: ");
+  Serial.println(temp);
+
+  if (temp > 30) {
+    digitalWrite(led, HIGH);
+    Serial.println("Alert: High Temperature");
+  }
+  else {
+    digitalWrite(led, LOW);
+    Serial.println("Normal Temperature");
+  }
+
+  delay(1000);
+}
+
+
+

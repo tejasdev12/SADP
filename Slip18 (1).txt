@@ -1,0 +1,114 @@
+Q1.
+
+Steps to Execute in Eclipse IDE
+1. Open Eclipse IDE.
+2. Create a new Java Project.
+3. Create a Java class named Main.
+4. Copy and paste the complete program.
+5. Click Run As → Java Application.
+6. Check the output in the Console.
+
+
+
+import java.util.*;
+
+class WeatherStation extends Observable {
+
+    float temperature, humidity, pressure;
+
+    void measurementsChanged() {
+        setChanged();
+        notifyObservers();
+    }
+
+    void setMeasurement(float t, float h, float p) {
+        temperature = t;
+        humidity = h;
+        pressure = p;
+
+        measurementsChanged();
+    }
+
+    float getTemperature() {
+        return temperature;
+    }
+
+    float getHumidity() {
+        return humidity;
+    }
+
+    float getPressure() {
+        return pressure;
+    }
+}
+
+class Display implements Observer {
+
+    public void update(Observable o, Object arg) {
+
+        WeatherStation w = (WeatherStation) o;
+
+        System.out.println("Temperature: " + w.getTemperature());
+        System.out.println("Humidity: " + w.getHumidity());
+        System.out.println("Pressure: " + w.getPressure());
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        WeatherStation w = new WeatherStation();
+
+        Display d = new Display();
+
+        w.addObserver(d);
+
+        w.setMeasurement(25, 60, 1010);
+
+        System.out.println("\nUpdated Weather:");
+
+        w.setMeasurement(30, 70, 1015);
+    }
+}
+
+
+
+
+Q2.
+
+Connection Setup
+Component	Arduino UNO
+LDR Terminal 1	5V
+LDR Terminal 2	A0
+10kΩ Resistor Terminal 1	A0
+10kΩ Resistor Terminal 2	GND
+LED Positive (+)	Digital Pin 9 through 220Ω resistor
+LED Negative (-)	GND
+
+
+
+int ldr = A0;
+int led = 9;
+
+void setup() {
+  pinMode(led, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int value = analogRead(ldr);
+
+  int brightness = map(value, 0, 1023, 255, 0);
+
+  analogWrite(led, brightness);
+
+  Serial.print("LDR Value: ");
+  Serial.println(value);
+
+  Serial.print("LED Brightness: ");
+  Serial.println(brightness);
+
+  delay(500);
+}
+
+

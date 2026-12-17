@@ -1,0 +1,100 @@
+Q1. 
+
+Steps to Execute in Eclipse IDE
+1. Open Eclipse IDE.
+2. Create a new Java Project.
+3. Create a Java class named Main.
+4. Copy and paste the above program.
+5. Click Run As → Java Application.
+6. Check the output in the Console.
+
+
+
+
+interface Command {
+    void execute();
+    void undo();
+}
+
+class CeilingFan {
+    int speed = 0;
+
+    void setSpeed(int speed) {
+        this.speed = speed;
+        System.out.println("Fan Speed: " + speed);
+    }
+
+    int getSpeed() {
+        return speed;
+    }
+}
+
+class FanCommand implements Command {
+    CeilingFan fan;
+    int previousSpeed;
+    int newSpeed;
+
+    FanCommand(CeilingFan fan, int speed) {
+        this.fan = fan;
+        this.newSpeed = speed;
+    }
+
+    public void execute() {
+        previousSpeed = fan.getSpeed();
+        fan.setSpeed(newSpeed);
+    }
+
+    public void undo() {
+        fan.setSpeed(previousSpeed);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        CeilingFan fan = new CeilingFan();
+
+        FanCommand command = new FanCommand(fan, 3);
+
+        command.execute();
+        command.undo();
+    }
+}
+
+
+Q2.
+
+Connection Setup
+Component	Arduino UNO
+LDR Terminal 1	5V
+LDR Terminal 2	A0
+10kΩ resistor	Between A0 and GND
+LED Positive (+)	Pin 9 through 220Ω resistor
+LED Negative (-)	GND
+
+
+
+
+int ldr = A0;
+int led = 9;
+
+void setup() {
+  pinMode(led, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int value = analogRead(ldr);
+
+  int brightness = map(value, 0, 1023, 255, 0);
+
+  analogWrite(led, brightness);
+
+  Serial.println(value);
+
+  delay(100);
+}
+
+
+
+

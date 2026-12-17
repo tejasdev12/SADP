@@ -1,0 +1,183 @@
+Q1.
+
+
+. Steps to Execute in Eclipse IDE
+1. Open Eclipse IDE.
+2. Create a new Java Project.
+3. Create a Java class named Main.
+4. Copy and paste the complete program.
+5. Click Run As → Java Application.
+6. Check the output in the Console.
+
+
+
+abstract class Pizza {
+
+    void prepare() {
+        System.out.println("Preparing Pizza");
+    }
+
+    void bake() {
+        System.out.println("Baking Pizza");
+    }
+
+    void cut() {
+        System.out.println("Cutting Pizza");
+    }
+
+    void box() {
+        System.out.println("Packing Pizza");
+    }
+}
+
+class NYStyleCheesePizza extends Pizza {
+    NYStyleCheesePizza() {
+        System.out.println("NY Style Cheese Pizza");
+    }
+}
+
+class ChicagoStyleCheesePizza extends Pizza {
+    ChicagoStyleCheesePizza() {
+        System.out.println("Chicago Style Cheese Pizza");
+    }
+}
+
+abstract class PizzaStore {
+
+    abstract Pizza createPizza();
+
+    void orderPizza() {
+        Pizza p = createPizza();
+
+        p.prepare();
+        p.bake();
+        p.cut();
+        p.box();
+    }
+}
+
+class NYPizzaStore extends PizzaStore {
+    Pizza createPizza() {
+        return new NYStyleCheesePizza();
+    }
+}
+
+class ChicagoPizzaStore extends PizzaStore {
+    Pizza createPizza() {
+        return new ChicagoStyleCheesePizza();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        PizzaStore ny = new NYPizzaStore();
+        ny.orderPizza();
+
+        System.out.println();
+
+        PizzaStore chicago = new ChicagoPizzaStore();
+        chicago.orderPizza();
+    }
+}
+
+
+
+Q2.
+
+
+Steps to Start Raspberry Pi
+1. Connect the monitor, keyboard and mouse to Raspberry Pi.
+2. Connect the power supply.
+3. Start Raspberry Pi OS.
+4. Open Terminal using Ctrl + Alt + T.
+5. Execute the following Linux commands.
+
+
+1. Create a directory
+mkdir practical
+cd practical
+
+
+2. Create a file
+touch file.txt
+ls
+
+
+Output:
+file.txt
+
+
+3. Add content to the file
+echo "Hello Raspberry Pi" > file.txt
+cat file.txt
+
+
+Output:
+Hello Raspberry Pi
+
+
+4. Display file contents
+more file.txt
+less file.txt
+
+
+Output:
+Hello Raspberry Pi
+
+
+Press q to exit the less command.
+5. Copy and rename a file
+cp file.txt copy.txt
+mv copy.txt new.txt
+ls
+
+
+Output:
+file.txt  new.txt
+
+
+6. Create an archive
+tar -cvf backup.tar file.txt
+
+
+Output:
+file.txt
+
+
+7. Compress a file
+gzip backup.tar
+ls
+
+
+Output:
+backup.tar.gz  file.txt  new.txt
+
+
+8. Display running processes
+ps
+
+
+Sample Output:
+  PID TTY          TIME CMD
+ 1200 pts/0    00:00:00 bash
+ 1250 pts/0    00:00:00 ps
+
+
+9. Check network connectivity
+ping -c 4 google.com
+
+
+Sample Output:
+64 bytes from google.com: icmp_seq=1
+64 bytes from google.com: icmp_seq=2
+64 bytes from google.com: icmp_seq=3
+64 bytes from google.com: icmp_seq=4
+
+4 packets transmitted, 4 received
+
+
+10. Delete a file and directory
+rm new.txt
+mkdir demo
+rmdir demo

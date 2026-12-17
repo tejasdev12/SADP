@@ -1,0 +1,115 @@
+Q1
+
+Steps to Execute in Eclipse IDE
+1. Open Eclipse IDE.
+2. Create a new Java Project.
+3. Create a Java class named Main.
+4. Copy and paste the above program.
+5. Click Run As → Java Application.
+6. Check the output in the Console.
+
+
+
+interface Car {
+    void assemble();
+}
+
+class BasicCar implements Car {
+    public void assemble() {
+        System.out.println("Basic Car");
+    }
+}
+
+class CarDecorator implements Car {
+    Car car;
+
+    CarDecorator(Car car) {
+        this.car = car;
+    }
+
+    public void assemble() {
+        car.assemble();
+    }
+}
+
+class SportsCar extends CarDecorator {
+
+    SportsCar(Car car) {
+        super(car);
+    }
+
+    public void assemble() {
+        super.assemble();
+        System.out.println("Adding Sports Car Features");
+    }
+}
+
+class LuxuryCar extends CarDecorator {
+
+    LuxuryCar(Car car) {
+        super(car);
+    }
+
+    public void assemble() {
+        super.assemble();
+        System.out.println("Adding Luxury Car Features");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Car sports = new SportsCar(new BasicCar());
+        sports.assemble();
+
+        System.out.println();
+
+        Car luxury = new LuxuryCar(new BasicCar());
+        luxury.assemble();
+
+        System.out.println();
+
+        Car both = new LuxuryCar(new SportsCar(new BasicCar()));
+        both.assemble();
+    }
+}
+
+
+
+
+Q2
+
+Connection Setup
+ESP8266 ESP-01	Arduino UNO
+VCC	External 3.3V
+GND	Common GND
+TX	Digital Pin 2
+RX	Digital Pin 3 through voltage divider
+CH_PD / EN	3.3V
+
+
+
+
+#include <SoftwareSerial.h>
+
+SoftwareSerial wifi(2, 3);
+
+void setup() {
+  Serial.begin(9600);
+  wifi.begin(9600);
+
+  wifi.println("AT+CWMODE=1");
+  delay(1000);
+
+  Serial.println("Scanning Wi-Fi Networks...");
+  wifi.println("AT+CWLAP");
+}
+
+void loop() {
+  while (wifi.available()) {
+    Serial.write(wifi.read());
+  }
+}
+
+
+

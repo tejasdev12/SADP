@@ -1,0 +1,110 @@
+Q1. 
+
+
+
+Steps to run in Eclipse IDE
+1. Open Eclipse IDE.
+2. Click File → New → Java Project.
+3. Enter project name: AdapterProgram.
+4. Click Finish.
+5. Right-click the src folder.
+6. Select New → Class.
+7. Enter class name: Main.
+8. Click Finish.
+9. Copy the complete Java program.
+10. Paste it into Main.java.
+11. Press Ctrl + S to save.
+12. Right-click the program → Run As → Java Application.
+13. Check the output in the Console.
+
+
+
+
+import java.util.*;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Vector<String> v = new Vector<String>();
+
+        v.add("Apple");
+        v.add("Banana");
+        v.add("Mango");
+
+        Enumeration<String> e = v.elements();
+
+        Iterator<String> i = new Iterator<String>() {
+
+            public boolean hasNext() {
+                return e.hasMoreElements();
+            }
+
+            public String next() {
+                return e.nextElement();
+            }
+
+            public void remove() {
+                throw new UnsupportedOperationException();
+            }
+        };
+
+        while (i.hasNext()) {
+            System.out.println(i.next());
+        }
+    }
+}
+
+
+
+Q2.
+
+
+
+Steps to Perform in Arduino IDE
+1. Open Arduino IDE.
+2. Connect Arduino UNO to your computer.
+3. Select Tools → Board → Arduino UNO.
+4. Select the correct COM port.
+5. Include the SoftwareSerial library (usually built into Arduino IDE).
+6. Enter the program and replace the Wi-Fi name and password.
+7. Click Verify and then Upload.
+8. Open Serial Monitor to see the ESP8266 response.
+
+
+
+#include <SoftwareSerial.h>
+
+SoftwareSerial wifi(2, 3);
+
+void setup() {
+  Serial.begin(9600);
+  wifi.begin(9600);
+
+  Serial.println("Connecting to Wi-Fi...");
+
+  wifi.println("AT");
+
+  delay(1000);
+
+  wifi.println("AT+CWMODE=1");
+
+  delay(1000);
+
+  wifi.println("AT+CWJAP=\"Your_WiFi_Name\",\"Your_Password\"");
+
+  delay(10000);
+
+  Serial.println("Wi-Fi connection process completed.");
+}
+
+void loop() {
+  while (wifi.available()) {
+    Serial.write(wifi.read());
+  }
+
+  while (Serial.available()) {
+    wifi.write(Serial.read());
+  }
+}
+

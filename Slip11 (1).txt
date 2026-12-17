@@ -1,0 +1,167 @@
+Q1
+
+Steps to Execute in Eclipse IDE
+1. Open Eclipse IDE.
+2. Create a new Java Project.
+3. Create a Java class named Main.
+4. Copy and paste the above program.
+5. Click Run As → Java Application.
+6. Check the output in the Console.
+
+
+
+
+interface BeatModel {
+    int getBPM();
+}
+
+class HeartModel {
+    int getHeartRate() {
+        return 72;
+    }
+}
+
+class HeartAdapter implements BeatModel {
+    HeartModel heart;
+
+    HeartAdapter(HeartModel heart) {
+        this.heart = heart;
+    }
+
+    public int getBPM() {
+        return heart.getHeartRate();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        HeartModel heart = new HeartModel();
+
+        BeatModel beat = new HeartAdapter(heart);
+
+        System.out.println("Heart Rate: " + beat.getBPM());
+    }
+}
+
+
+
+
+
+Q2
+
+
+Steps to Execute on Raspberry Pi
+1. Start Raspberry Pi.
+2. Connect the components according to the connection tables.
+3. Open Thonny Python IDE.
+4. Copy and paste the required program.
+5. Save the program with the .py extension.
+6. Press F5 to execute.
+7. Observe the LED behavior.
+
+
+A) Light an LED through Python program
+Connection Setup
+LED	Raspberry Pi
+Positive (+)	GPIO 17 (Pin 11) through 330Ω resistor
+Negative (-)	GND (Pin 6)
+
+
+
+import RPi.GPIO as GPIO
+import time
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(17, GPIO.OUT)
+
+GPIO.output(17, GPIO.HIGH)
+
+print("LED is ON")
+
+time.sleep(10)
+
+GPIO.cleanup()
+
+
+B) Get input from two switches and switch on corresponding LEDs
+Connection Setup
+Component	Raspberry Pi
+LED 1 Positive	GPIO 17 (Pin 11) through 330Ω resistor
+LED 2 Positive	GPIO 27 (Pin 13) through 330Ω resistor
+Switch 1 Terminal 1	GPIO 22 (Pin 15)
+Switch 2 Terminal 1	GPIO 23 (Pin 16)
+Both switches' other terminals	GND
+Both LEDs' negative terminals	GND
+
+
+
+import RPi.GPIO as GPIO
+import time
+
+GPIO.setmode(GPIO.BCM)
+
+GPIO.setup(17, GPIO.OUT)
+GPIO.setup(27, GPIO.OUT)
+
+GPIO.setup(22, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+GPIO.setup(23, GPIO.IN, pull_up_down=GPIO.PUD_UP)
+
+try:
+    while True:
+        GPIO.output(17, not GPIO.input(22))
+        GPIO.output(27, not GPIO.input(23))
+
+        time.sleep(0.1)
+
+except KeyboardInterrupt:
+    GPIO.cleanup()
+
+
+
+
+C) Flash an LED at a given ON time and OFF time cycle, where the two times are taken from a file
+Connection Setup
+LED	Raspberry Pi
+Positive (+)	GPIO 17 (Pin 11) through 330Ω resistor
+Negative (-)	GND (Pin 6)
+Step 1: Create a file named time.txt
+2
+3
+
+
+Here, 2 is the ON time and 3 is the OFF time in seconds.
+
+
+Step 2: Python Program
+
+
+import RPi.GPIO as GPIO
+import time
+
+GPIO.setmode(GPIO.BCM)
+GPIO.setup(17, GPIO.OUT)
+
+f = open("time.txt", "r")
+
+on = float(f.readline())
+off = float(f.readline())
+
+f.close()
+
+try:
+    while True:
+        GPIO.output(17, GPIO.HIGH)
+        print("LED ON")
+        time.sleep(on)
+
+        GPIO.output(17, GPIO.LOW)
+        print("LED OFF")
+        time.sleep(off)
+
+except KeyboardInterrupt:
+    GPIO.cleanup()
+
+
+
+
